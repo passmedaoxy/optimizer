@@ -1,9 +1,9 @@
 [
   {
-    "id": "newstest",
-    "title": "News test",
-    "body": "Testing the news updated coming to 3.3.",
-    "date": "2026-11-13",
+    "id": "welcome-3-3",
+    "title": "Version 3.3 & News",
+    "body": "Updates and news raltinig to Optimizer now show up here. Feel free to join the new discord too.",
+    "date": "2026-11-30",
     "discord": true
   }
 ]
