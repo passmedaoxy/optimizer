@@ -1,0 +1,62 @@
+name: Bug report
+description: Something in Optimizer doesn't work the way it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Questions get answered faster in the help forum on the [Discord](https://discord.gg/ryAK6gpr49).
+
+        **Found a security problem?** Please don't post it here: see the [security policy](https://github.com/passmedaoxy/optimizer/security/policy).
+  - type: input
+    id: version
+    attributes:
+      label: Optimizer version
+      description: It's on the About page, like 3.4.0.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Type winver in the Start menu to see it, like Windows 11 24H2.
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Preset
+      options:
+        - Recommended
+        - Safe
+        - Balanced
+        - Aggressive
+        - My own preset
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: textarea
+    id: log
+    attributes:
+      label: Output log
+      description: The lines from the Output page around the problem. Check them for your Windows account name first, since it shows in file paths.
+      render: text
+  - type: input
+    id: pc
+    attributes:
+      label: Your PC (optional)
+      description: CPU, graphics card, RAM, and whether it's a laptop or a desktop.
