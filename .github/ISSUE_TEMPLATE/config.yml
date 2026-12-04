@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and help
+    url: https://discord.gg/ryAK6gpr49
+    about: Join the Discord and post in the help forum.
+  - name: Ideas and feedback
+    url: https://discord.gg/ryAK6gpr49
+    about: Join the Discord and post in the feedback forum.
+  - name: Report a security problem
+    url: https://github.com/passmedaoxy/optimizer/security/advisories/new
+    about: Report it privately here, never in a public issue.
