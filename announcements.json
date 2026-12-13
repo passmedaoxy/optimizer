@@ -1,5 +1,21 @@
 [
   {
+    "id": "open-source-3-4-update",
+    "title": "3.4 is out, and it's open source",
+    "body": "All of Optimizer's code is on GitHub now. Before you update: Windows Defender flags 3.4 by mistake and may block or delete it. I've reported it to Microsoft. If you'd rather wait, stay on 3.3 for now. If the update gets removed, look for optimizer.old.exe in the same folder and rename it to optimizer.exe. That's your old version.",
+    "date": "2026-12-13",
+    "max_version": "3.3.9",
+    "discord": true
+  },
+  {
+    "id": "open-source-3-4",
+    "title": "Optimizer is open source",
+    "body": "All of its code is on GitHub now, so you can check exactly what it does to your PC, or build it yourself. If Windows Defender flags 3.4, that's a mistake and I've reported it to Microsoft. If anything looks off, tell me in the Discord.",
+    "date": "2026-12-13",
+    "min_version": "3.4.0",
+    "discord": true
+  },
+  {
     "id": "welcome-3-3",
     "title": "News now lives in the bell",
     "body": "Updates, tips and heads-ups about Optimizer show up here. Got a question, an idea or a bug? Come say hi in the Discord.",
