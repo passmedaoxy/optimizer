@@ -1,9 +1,9 @@
 [
   {
-    "id": "welcome-3-3",
-    "title": "Version 3.3 & News",
-    "body": "Updates and news relating to Optimizer will now show up here. Feel free to join the new discord too.",
-    "date": "2026-11-30",
+    "id": "security-3-3",
+    "title": "Version 3.4 News & Disclaimer",
+    "body": "The VirusTotal scans for version 3.3 & 3.4 have been showing bad false positives, so later today optimizer will be going open source. Join the discord for more information.",
+    "date": "2026-12-13",
     "discord": true
   }
 ]
