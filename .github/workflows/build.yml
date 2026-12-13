@@ -1,0 +1,24 @@
+name: Build
+
+# Builds Release and Dev on every push and pull request, so a change that breaks the build
+# shows up right away. Nothing is published: official releases are uploaded by hand.
+on:
+  push:
+  pull_request:
+
+# it only reads the code: a pull request can never use it to change the repo
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [release, dev]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (${{ matrix.config }})
+        shell: cmd
+        run: if "${{ matrix.config }}"=="dev" (build.cmd dev) else (build.cmd)
