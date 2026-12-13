@@ -1,0 +1,22 @@
+# The feedback relay's address for official builds: never commit
+webhook_secret.h
+
+# Build output
+x64/
+*.exe
+*.pdb
+*.ipdb
+*.iobj
+*.obj
+*.ilk
+
+# UI preview harness output
+dev/obj/
+dev/*.bmp
+dev/*.png
+dev/*.dll
+
+# Visual Studio
+.vs/
+*.user
+*.aps
