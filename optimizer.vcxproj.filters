@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Engine">
+      <UniqueIdentifier>{B75CCBC2-ED5C-5BDA-8936-4EA9AA8DFA0B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Framework">
+      <UniqueIdentifier>{6A1F4C2E-9B3D-4E57-8A0C-2F7D1E5B3C91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Window">
+      <UniqueIdentifier>{846CC1B9-FAE1-5D2B-B8D2-7925550D359E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Third party">
+      <UniqueIdentifier>{E6B252B5-7E6F-54D9-9464-01ADC4F67B84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Resources">
+      <UniqueIdentifier>{173F1A10-7D61-5421-B9D3-3020973F7E78}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{3C06AF4D-C016-47A3-B154-69ABDB9F43CA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Project">
+      <UniqueIdentifier>{028EBB93-E94D-5242-A21F-D195D015E540}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="engine\pch.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\app.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\bridge.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\checks.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\commands.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\config.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\core.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\cpu.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\discovery.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\fps.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\games.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\gpu.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\import.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\memory.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\network.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\output.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\power.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\processes.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\profiles.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\session.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\system.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\tuner.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\web.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="engine\tweaks.cpp">
+      <Filter>Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="framework\change.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="framework\store.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_pch.cpp">
+      <Filter>Window</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\frame.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\overlays.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_about.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_detection.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_dev.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_feedback.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_files.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_games.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_history.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_output.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_overview.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_settings.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\page_tweaks.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\seasons.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\uistate.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\widgets.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\window.cpp">
+      <Filter>Project</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui.cpp">
+      <Filter>Third party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp">
+      <Filter>Third party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp">
+      <Filter>Third party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp">
+      <Filter>Third party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_impl_win32.cpp">
+      <Filter>Third party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_impl_dx11.cpp">
+      <Filter>Third party</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework\fw.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="framework\tweak.h">
+      <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="shared\tweak_defs.h">
+      <Filter>Shared</Filter>
+    </ClInclude>
+    <ClInclude Include="fork.h">
+      <Filter>Project</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\pch.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\engine.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\version.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="engine\radeon.h">
+      <Filter>Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui.h">
+      <Filter>Window</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_pch.h">
+      <Filter>Window</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_shared.h">
+      <Filter>Window</Filter>
+    </ClInclude>
+    <ClInclude Include="resources\resource.h">
+      <Filter>Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\json.hpp">
+      <Filter>Third party</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\imgui\imconfig.h">
+      <Filter>Third party</Filter>
+    </ClInclude>
+    <ClInclude Include="third_party\imgui\imgui.h">
+      <Filter>Third party</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resources\optimizer.rc">
+      <Filter>Resources</Filter>
+    </ResourceCompile>
+    <Manifest Include="resources\app.manifest">
+      <Filter>Resources</Filter>
+    </Manifest>
+    <None Include="resources\optimizer.ico">
+      <Filter>Resources</Filter>
+    </None>
+  </ItemGroup>
+</Project>

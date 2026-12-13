@@ -1,0 +1,55 @@
+#include "resource.h"
+#include "../engine/version.h"
+#include "../fork.h"
+#include <winres.h>
+
+// The lowest-numbered ICON resource becomes the .exe's shell icon.
+IDI_APPICON ICON "optimizer.ico"
+
+// UI fonts, loaded from memory by ui.cpp (LoadFonts)
+IDR_FONT_SORA      RCDATA "fonts\Sora-Regular.ttf"
+IDR_FONT_SORA_SEMI RCDATA "fonts\Sora-SemiBold.ttf"
+IDR_FONT_MONO      RCDATA "fonts\JetBrainsMono-Regular.ttf"
+IDR_FONT_MONO_SEMI RCDATA "fonts\JetBrainsMono-SemiBold.ttf"
+IDR_FONT_INTER        RCDATA "fonts\Inter-Regular.ttf"
+IDR_FONT_INTER_SEMI   RCDATA "fonts\Inter-SemiBold.ttf"
+IDR_FONT_GEIST        RCDATA "fonts\Geist-Regular.ttf"
+IDR_FONT_GEIST_SEMI   RCDATA "fonts\Geist-SemiBold.ttf"
+IDR_FONT_MANROPE      RCDATA "fonts\Manrope-Regular.ttf"
+IDR_FONT_MANROPE_SEMI RCDATA "fonts\Manrope-SemiBold.ttf"
+IDR_FONT_OUTFIT       RCDATA "fonts\Outfit-Regular.ttf"
+IDR_FONT_OUTFIT_SEMI  RCDATA "fonts\Outfit-SemiBold.ttf"
+IDR_ICONS             RCDATA "fonts\Phosphor-Regular.ttf"
+IDR_ICONS_FILL        RCDATA "fonts\Phosphor-Fill.ttf"
+
+// Version info: what Properties > Details and Task Manager show. Antivirus heuristics also
+// read it (a program with none looks less like real software). The numbers come from version.h.
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION    OPT_VER_MAJOR, OPT_VER_MINOR, OPT_VER_PATCH, 0
+ PRODUCTVERSION OPT_VER_MAJOR, OPT_VER_MINOR, OPT_VER_PATCH, 0
+ FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
+ FILEFLAGS      0
+ FILEOS         VOS_NT_WINDOWS32
+ FILETYPE       VFT_APP
+ FILESUBTYPE    VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      OPT_PUBLISHER
+            VALUE "FileDescription",  "Optimizer"
+            VALUE "FileVersion",      OPT_VERSION_STR
+            VALUE "InternalName",     "optimizer"
+            VALUE "LegalCopyright",   "Copyright (C) 2026 " OPT_PUBLISHER
+            VALUE "OriginalFilename", "optimizer.exe"
+            VALUE "ProductName",      "Optimizer"
+            VALUE "ProductVersion",   OPT_VERSION_STR
+            VALUE "Comments",         "Game performance optimizer. Every change it makes is undone when the game closes."
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,9 +1,9 @@
 [
   {
-    "id": "security-3-3",
-    "title": "Version 3.4 News & Disclaimer",
-    "body": "The VirusTotal scans for version 3.3 & 3.4 have been showing bad false positives, so later today optimizer will be going open source. Join the discord for more information.",
-    "date": "2026-12-13",
+    "id": "welcome-3-3",
+    "title": "News now lives in the bell",
+    "body": "Updates, tips and heads-ups about Optimizer show up here. Got a question, an idea or a bug? Come say hi in the Discord.",
+    "date": "2026-11-30",
     "discord": true
   }
 ]

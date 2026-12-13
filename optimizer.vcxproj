@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- x64 only (a 32-bit process can't address logical processors past #32). Release is the build people
+       download; Dev adds the Dev page with testing tools (OPTIMIZER_DEV). -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Dev|x64">
+      <Configuration>Dev</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{2fe7c616-9340-4db7-9f82-eda1f5ed810c}</ProjectGuid>
+    <RootNamespace>optimizer</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <IntDir>$(Platform)\$(Configuration)\obj\</IntDir>
+    <GenerateManifest>Yes</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_WIN32_WINNT=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <!-- the C++ runtime is built in: Windows doesn't come with it, so on a fresh PC the exe wouldn't start -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <!-- only third_party: the project's own headers are included relatively, and the root must stay off
+           the include path (its VERSION file would stand in for <version>) -->
+      <AdditionalIncludeDirectories>$(ProjectDir)third_party;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- the engine's precompiled header by default; the window's files use ui_pch.h, ImGui none -->
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)engine.pch</PrecompiledHeaderOutputFile>
+    </ClCompile>
+    <Link>
+      <!-- a Windows program, not a console one: no hidden conhost.exe next to the launcher and the worker -->
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>wmainCRTStartup</EntryPointSymbol>
+      <!-- symbols for crash dumps; the exe only records the name optimizer.pdb, not the build folder -->
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- DEPENDENTLOADFLAG 0x800: Windows' DLLs come from System32 only. Optimizer runs as administrator,
+           often from Downloads, so a DLL someone drops next to it must never be picked up -->
+      <AdditionalOptions>/PDBALTPATH:%_PDB% /DEPENDENTLOADFLAG:0x800 %(AdditionalOptions)</AdditionalOptions>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);psapi.lib;shell32.lib;advapi32.lib;ole32.lib;oleaut32.lib;setupapi.lib</AdditionalDependencies>
+      <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Dev'">
+    <ClCompile>
+      <PreprocessorDefinitions>OPTIMIZER_DEV;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup Label="Engine">
+    <ClCompile Include="engine\pch.cpp" PrecompiledHeader="Create" />
+    <ClCompile Include="engine\app.cpp" />
+    <ClCompile Include="engine\bridge.cpp" />
+    <ClCompile Include="engine\checks.cpp" />
+    <ClCompile Include="engine\commands.cpp" />
+    <ClCompile Include="engine\config.cpp" />
+    <ClCompile Include="engine\core.cpp" />
+    <ClCompile Include="engine\cpu.cpp" />
+    <ClCompile Include="engine\discovery.cpp" />
+    <ClCompile Include="engine\fps.cpp" />
+    <ClCompile Include="engine\games.cpp" />
+    <ClCompile Include="engine\gpu.cpp" />
+    <ClCompile Include="engine\import.cpp" />
+    <ClCompile Include="engine\memory.cpp" />
+    <ClCompile Include="engine\network.cpp" />
+    <ClCompile Include="engine\output.cpp" />
+    <ClCompile Include="engine\power.cpp" />
+    <ClCompile Include="engine\processes.cpp" />
+    <ClCompile Include="engine\profiles.cpp" />
+    <ClCompile Include="engine\session.cpp" />
+    <ClCompile Include="engine\system.cpp" />
+    <ClCompile Include="engine\tuner.cpp" />
+    <ClCompile Include="engine\web.cpp" />
+    <ClCompile Include="engine\tweaks.cpp" />
+  </ItemGroup>
+  <ItemGroup Label="Framework">
+    <ClCompile Include="framework\change.cpp" PrecompiledHeader="NotUsing" />
+    <ClCompile Include="framework\store.cpp" PrecompiledHeader="NotUsing" />
+  </ItemGroup>
+  <ItemGroup Label="Window">
+    <ClCompile Include="ui\ui_pch.cpp" PrecompiledHeader="Create" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\frame.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\overlays.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_about.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_detection.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_dev.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_feedback.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_files.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_games.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_history.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_output.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_overview.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_settings.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\page_tweaks.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\seasons.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\uistate.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\widgets.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+    <ClCompile Include="ui\window.cpp" PrecompiledHeaderFile="ui_pch.h" PrecompiledHeaderOutputFile="$(IntDir)ui.pch" />
+  </ItemGroup>
+  <ItemGroup Label="Third party">
+    <ClCompile Include="third_party\imgui\imgui.cpp" PrecompiledHeader="NotUsing" />
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp" PrecompiledHeader="NotUsing" />
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp" PrecompiledHeader="NotUsing" />
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp" PrecompiledHeader="NotUsing" />
+    <ClCompile Include="third_party\imgui\imgui_impl_win32.cpp" PrecompiledHeader="NotUsing" />
+    <ClCompile Include="third_party\imgui\imgui_impl_dx11.cpp" PrecompiledHeader="NotUsing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="fork.h" />
+    <ClInclude Include="framework\fw.h" />
+    <ClInclude Include="framework\tweak.h" />
+    <ClInclude Include="shared\tweak_defs.h" />
+    <ClInclude Include="engine\pch.h" />
+    <ClInclude Include="engine\engine.h" />
+    <ClInclude Include="engine\version.h" />
+    <ClInclude Include="engine\radeon.h" />
+    <ClInclude Include="ui\ui.h" />
+    <ClInclude Include="ui\ui_pch.h" />
+    <ClInclude Include="ui\ui_shared.h" />
+    <ClInclude Include="resources\resource.h" />
+    <ClInclude Include="third_party\json.hpp" />
+    <ClInclude Include="third_party\imgui\imconfig.h" />
+    <ClInclude Include="third_party\imgui\imgui.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resources\optimizer.rc" />
+    <Manifest Include="resources\app.manifest" />
+    <None Include="resources\optimizer.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

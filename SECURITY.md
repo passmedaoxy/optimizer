@@ -19,11 +19,14 @@ Include your Optimizer version, your Windows version, what you found, and how to
 
 - Anything that lets someone else run code or change your PC through Optimizer, its updater, presets or settings files
 - A way to make Optimizer download or run something that isn't the official release
+- A way for another program on the PC to get administrator rights through Optimizer
 - A setting Optimizer changes and doesn't put back, or a setting it changes that it shouldn't touch
 - Personal information in logs or reports that should have been removed
 - A fake copy of Optimizer being passed around
 
 A tweak that doesn't help, or one that's slower on your PC, isn't a security problem: post it in the Discord's help forum or open a bug report.
+
+One thing Optimizer can't protect you from is a program that's already running on your PC and swaps `optimizer.exe` itself. If you're worried about that, keep it in a folder only administrators can change, like `C:\Program Files\Optimizer`. Updates still work there.
 
 ## What happens next
 
